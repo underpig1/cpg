@@ -1877,39 +1877,52 @@
                 setActiveCanvas('lanl')
                 ctx.strokeStyle = rgba(0.7)
                 let lanlPos = cardPos['lanl']
-                let maxR = 90
-                for (let boundR = 60; boundR <= maxR; boundR += 15) {
+                let changeR = 5;
+                let inset = 30;
+                let startR = 50
+                let maxR = startR + changeR *4
+                let shiftPhi = 0
+                let shiftZ = 25;
+                for (let boundR = startR; boundR <= maxR; boundR += changeR) {
                     let n = 10
                     let mshift = (shift % (2 * Math.PI)) ** 2
                     let phi = 0
                     const sellipse = (theta) => boundR * (Math.abs(Math.cos(theta)) ** n + Math.abs(Math.sin(theta)) ** n) ** (-1 / n)
-                    for (let z = 25; z >= 15; z -= 10) {
+                    for (let z = 0; z >= -0; z -= 20) {
                         ctx.beginPath();
                         for (let theta = 0; theta <= 2 * Math.PI; theta += Math.PI / 50) {
                             let r = sellipse(theta) * scaleFac
-                            var { x, y, _ } = sphToCart(r, theta, phi)
-                            var { x, y } = project(x + lanlPos.x, y + lanlPos.y, z, true)
+                            var { x, y, _ } = sphToCart(r, theta, phi + shiftPhi)
+                            var { x, y } = project(x + lanlPos.x, y + lanlPos.y, z + shiftZ, true)
                             ctx.lineTo(x + curW / 2, y + curH / 2)
                         }
                         ctx.stroke();
                     }
-                    let ds = 5
+                    let ds = 3
                     for (let i = 0; i < ds; i++) {
-                        let theta = shift + i * Math.PI * 2 / ds + (boundR - 50) / 5
+                        let theta = shift + i * Math.PI * 2 / ds + (boundR - 50) / 10
                         let r = sellipse(theta) * scaleFac
-                        var { x, y, z } = sphToCart(r, theta, phi)
-                        dot(x + lanlPos.x, y + lanlPos.y, z + 25);
+                        var { x, y, z } = sphToCart(r, theta, phi + shiftPhi)
+                        dot(x + lanlPos.x, y + lanlPos.y, z + shiftZ);
                     }
                 }
-                for (var startX = -60; startX <= 60; startX += 20) {
+                for (var startX = -maxR + inset; startX <= maxR - inset; startX += 10) {
                     ctx.beginPath();
-                    var { x, y } = project(startX * scaleFac + lanlPos.x, -maxR * scaleFac + lanlPos.y, 25, true)
+                    var { x, y } = project(startX * scaleFac + lanlPos.x, -maxR * scaleFac + lanlPos.y, shiftZ, true)
                     ctx.moveTo(x + curW / 2, y + curH / 2)
-                    let shiftY = 25 * (Math.sin(startX * scaleFac + shift) + 2) * scaleFac
-                    var { x, y } = project(startX * scaleFac + lanlPos.x, -maxR * scaleFac + lanlPos.y - shiftY, 25, true)
+                    var shiftY = 30 * (Math.sin(startX * scaleFac * 30 + shift) + 2) * scaleFac
+                    var { x, y } = project(startX * scaleFac + lanlPos.x, -maxR * scaleFac + lanlPos.y - shiftY, shiftZ, true)
                     ctx.lineTo(x + curW / 2, y + curH / 2)
                     ctx.stroke();
-                    dot(startX * scaleFac + lanlPos.x, -maxR * scaleFac + lanlPos.y - shiftY, 25)
+                    dot(startX * scaleFac + lanlPos.x, -maxR * scaleFac + lanlPos.y - shiftY, shiftZ)
+
+                    ctx.beginPath();
+                    var { x, y } = project(startX * scaleFac + lanlPos.x, maxR * scaleFac + lanlPos.y, shiftZ, true)
+                    ctx.moveTo(x + curW / 2, y + curH / 2)
+                    var { x, y } = project(startX * scaleFac + lanlPos.x, maxR * scaleFac + lanlPos.y + shiftY, shiftZ, true)
+                    ctx.lineTo(x + curW / 2, y + curH / 2)
+                    ctx.stroke();
+                    dot(startX * scaleFac + lanlPos.x, maxR * scaleFac - lanlPos.y + shiftY, shiftZ)
                 }
             }
 
