@@ -344,12 +344,14 @@
             display: flex;
             transform: translateX(-50%);
             bottom: 25px;
+            font-size: 12pt;
             left: 50%;
             width: max-content;
             margin: 0;
             font-weight: 500;
             color: var(--secondary);
             font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.10em;
         }
 
         .knockout {
@@ -454,11 +456,12 @@
 
         .card-loc {
             color: var(--secondary);
-            font-size: 12pt;
+            font-size: 11pt;
             /* font-family: 'Roboto Mono'; */
             font-weight: 400;
             margin: auto;
-            /* font-family: 'Geist Mono', monospace; */
+            font-family: 'Geist Mono', monospace;
+            text-transform: uppercase;
         }
 
         .card-description {
@@ -555,7 +558,19 @@
             margin-top: 20px;
             color: var(--secondary);
             font-family: 'Geist Mono', monospace;
+            
+            letter-spacing: 0.10em;
             /* font-family: 'Roboto Mono'; */
+        }
+
+        .disclaimer {
+            font-size: 10pt;
+            font-weight: 400;
+            margin-top: 20px;
+            color: var(--secondary);
+            font-family: 'Geist Mono', monospace;
+            margin-top: 10px;
+            margin-bottom: -15px;
         }
 
         .carousel-wrapper {
@@ -672,7 +687,7 @@
             right: 75px;
             bottom: 50px;
             color: var(--background);
-            background-color: var(--color);
+            background-color: #ff0000;
             font-size: 10pt;
             padding: 2px 5px;
             opacity: 0.5;
@@ -907,7 +922,7 @@
             <div id="card-about">
 
             </div>
-            <p class="corner-label">LORENZ ATTRACTOR // CHAOS THEORY</p>
+            <p class="corner-label">LORENZ ATTRACTOR</p>
         </div>
     </div>
     <div class="nohero" style="--pos: 2" id="research">
@@ -1123,7 +1138,13 @@
             <a class="link" data-label="→" href="https://github.com/underpig1">GITHUB</a>
             <a class="link" data-label="→" href="https://www.linkedin.com/in/chase-p-graham/">LINKEDIN</a>
             <!-- <a class="link" data-label="→">FREELANCE</a> -->
-            <a class="link" data-label="→" href="">CONTACT</a>
+            <a
+            class="link"
+            data-label="→"
+            href="#"
+            onclick="this.href='mailto:'+atob('bWVAY2hhc2VwZ3JhaGFtLmNvbQ==')"
+            >CONTACT</a>
+            <a class="disclaimer">NOT AN AI WEBSITE</a>
         </div>
     </div>
     <script>
