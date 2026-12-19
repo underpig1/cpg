@@ -1463,7 +1463,7 @@
                 });
                 document.querySelectorAll('.reveal-text, .reveal, .swap-text').forEach(element => {
                     const rect = element.getBoundingClientRect();
-                    let onCond = rect.top < window.innerHeight
+                    let onCond = (element.classList.contains('swap-text') ? rect.bottom : rect.top) < window.innerHeight
                     let offCond = rect.top > window.innerHeight
                     if (!element.classList.contains('active') && onCond)
                         element.classList.add('active')
